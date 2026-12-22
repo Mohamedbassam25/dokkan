@@ -1,7 +1,6 @@
 {
   "functions": {
     "server.js": {
-      "includeFiles": ["views/**/*", "db/schema.sql", "node_modules/better-sqlite3/**"]
-    }
+"    includeFiles": "views/**,db/schema.sql,node_modules/better-sqlite3/**"    }
   }
 }
