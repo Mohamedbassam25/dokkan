@@ -1,4 +1,4 @@
-English · **[العربية](README.md)**
+**[العربية](README.ar.md)** · English
 
 # Dokkan — دكان
 
