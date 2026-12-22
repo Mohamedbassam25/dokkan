@@ -1,7 +1,7 @@
 **[العربية](README.ar.md)** · English
 
 # Dokkan — دكان
-
+ **Live demo:** https://dokkan-usmn.vercel.app/
 A small Arabic (RTL) storefront for coffee and personal-care products. Customers browse the catalog, add items to a session cart, apply a coupon, and place a cash-on-delivery order without creating an account. Afterwards they can track the order with the order number and the phone number they ordered with.
 
 Built with Node.js, Express, EJS, SQLite (better-sqlite3), express-session and hand-written CSS. No front-end framework, no build step.
