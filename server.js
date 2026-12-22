@@ -1,6 +1,6 @@
 const path = require('node:path');
 const express = require('express');
-const session = require('express-session');
+const session = require('cookie-session');
 
 const shop = require('./routes/shop');
 const { money } = require('./lib/cart');
@@ -23,13 +23,21 @@ const app = express();
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+// على Vercel السيرفر بيقعد ورا proxy، وده اللي بيخلي الكوكيز تشتغل صح
+app.set('trust proxy', 1);
+
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
+
+// السلة والكوبون في كوكي موقّع، مش في ذاكرة السيرفر:
+// على Vercel كل request ممكن تروح نسخة تانية، فالذاكرة مش مضمونة.
 app.use(session({
-  secret: process.env.SESSION_SECRET || 'dev-secret-change-me',
-  resave: false,
-  saveUninitialized: true,
-  cookie: { httpOnly: true, sameSite: 'lax' },
+  name: 'dokkan.sid',
+  keys: [process.env.SESSION_SECRET || 'dev-secret-change-me'],
+  httpOnly: true,
+  sameSite: 'lax',
+  secure: Boolean(process.env.VERCEL),
+  maxAge: 7 * 24 * 60 * 60 * 1000,
 }));
 
 // رقم السلة في الهيدر + دالة تنسيق الفلوس لكل الصفحات
@@ -50,5 +58,11 @@ app.use((err, req, res, next) => {
   res.status(500).render('error', { title: 'خطأ' });
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => console.log('http://localhost:' + port));
+// Vercel بيلقط الـapp من غير ما نشغل listener
+module.exports = app;
+
+// محليًا بس: node server.js
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+  app.listen(port, () => console.log('http://localhost:' + port));
+}
