@@ -1,0 +1,45 @@
+<%- include('partials/head', { title: title, q: '' }) %>
+
+<nav class="crumbs" aria-label="مسار">
+  <a href="/">الرئيسية</a>
+  <span>/</span>
+  <a href="/?cat=<%= category.slug %>"><%= category.name %></a>
+</nav>
+
+<article class="product">
+  <div class="product-img">
+    <img src="/img/<%= product.image %>" alt="<%= product.name %>" width="600" height="600">
+  </div>
+
+  <div class="product-info">
+    <h1><%= product.name %></h1>
+    <p class="price big"><%= money(product.price) %> ج.م</p>
+    <p class="desc"><%= product.description %></p>
+
+    <p class="stock <%= product.stock === 0 ? 'out' : (product.stock <= 5 ? 'low' : '') %>">
+      <% if (product.stock === 0) { %>
+        خلص من المخزون
+      <% } else { %>
+        متوفر: <%= product.stock %> قطعة
+      <% } %>
+    </p>
+
+    <form method="post" action="/cart/add" class="add-form">
+      <input type="hidden" name="productId" value="<%= product.id %>">
+      <label for="qty">الكمية</label>
+      <input id="qty" type="number" name="qty" value="1" min="1"
+             max="<%= product.stock %>" <%= product.stock === 0 ? 'disabled' : '' %>>
+      <button class="btn" <%= product.stock === 0 ? 'disabled' : '' %>>
+        <%= product.stock === 0 ? 'خلص من المخزون' : 'أضف للسلة' %>
+      </button>
+    </form>
+
+    <ul class="notes">
+      <li>الدفع عند الاستلام.</li>
+      <li>التوصيل داخل القاهرة والجيزة في 2 لـ3 أيام.</li>
+      <li>بتتابع أوردرك برقم الأوردر ورقم الموبايل.</li>
+    </ul>
+  </div>
+</article>
+
+<%- include('partials/footer') %>

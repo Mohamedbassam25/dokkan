@@ -1,0 +1,74 @@
+<%- include('partials/head', { title: title, q: '' }) %>
+
+<h1 class="page-title">إتمام الطلب</h1>
+
+<% if (stockError) { %><p class="alert err"><%= stockError %></p><% } %>
+
+<div class="checkout">
+  <form method="post" action="/checkout" class="form" novalidate>
+    <div class="field <%= errors.customer_name ? 'bad' : '' %>">
+      <label for="customer_name">الاسم</label>
+      <input id="customer_name" name="customer_name" value="<%= data.customer_name || '' %>"
+             autocomplete="name" <%= errors.customer_name ? 'aria-invalid="true"' : '' %>>
+      <% if (errors.customer_name) { %><p class="field-err"><%= errors.customer_name %></p><% } %>
+    </div>
+
+    <div class="field <%= errors.phone ? 'bad' : '' %>">
+      <label for="phone">رقم الموبايل</label>
+      <input id="phone" name="phone" inputmode="numeric" value="<%= data.phone || '' %>"
+             placeholder="01xxxxxxxxx" autocomplete="tel"
+             <%= errors.phone ? 'aria-invalid="true"' : '' %>>
+      <% if (errors.phone) { %><p class="field-err"><%= errors.phone %></p><% } %>
+    </div>
+
+    <div class="field <%= errors.address ? 'bad' : '' %>">
+      <label for="address">العنوان</label>
+      <textarea id="address" name="address" rows="3" autocomplete="street-address"
+                placeholder="شارع، رقم المبنى، الدور، الشقة"
+                <%= errors.address ? 'aria-invalid="true"' : '' %>><%= data.address || '' %></textarea>
+      <% if (errors.address) { %><p class="field-err"><%= errors.address %></p><% } %>
+    </div>
+
+    <div class="field <%= errors.city ? 'bad' : '' %>">
+      <label for="city">المحافظة</label>
+      <select id="city" name="city" <%= errors.city ? 'aria-invalid="true"' : '' %>>
+        <option value="">اختار المحافظة</option>
+        <% cities.forEach(c => { %>
+          <option value="<%= c %>" <%= data.city === c ? 'selected' : '' %>><%= c %></option>
+        <% }) %>
+      </select>
+      <% if (errors.city) { %><p class="field-err"><%= errors.city %></p><% } %>
+    </div>
+
+    <div class="field">
+      <label for="notes">ملاحظات (اختياري)</label>
+      <textarea id="notes" name="notes" rows="2"><%= data.notes || '' %></textarea>
+    </div>
+
+    <button class="btn wide">أكد الأوردر — دفع عند الاستلام</button>
+  </form>
+
+  <aside class="summary">
+    <h2>الأوردر</h2>
+    <ul class="mini-lines">
+      <% items.forEach(it => { %>
+        <li>
+          <span><%= it.name %> × <%= it.qty %></span>
+          <span><%= money(it.lineTotal) %> ج.م</span>
+        </li>
+      <% }) %>
+    </ul>
+    <dl class="totals">
+      <div><dt>الإجمالي قبل الخصم</dt><dd><%= money(subtotal) %> ج.م</dd></div>
+      <% if (discount > 0) { %>
+        <div class="disc"><dt>الخصم</dt><dd>− <%= money(discount) %> ج.م</dd></div>
+      <% } %>
+      <div class="grand"><dt>الإجمالي</dt><dd><%= money(total) %> ج.م</dd></div>
+    </dl>
+    <% if (couponError) { %><p class="alert err small"><%= couponError %></p><% } %>
+    <p class="hint">الدفع عند الاستلام — مفيش دفع أونلاين.</p>
+    <a class="link-btn" href="/cart">رجوع للسلة</a>
+  </aside>
+</div>
+
+<%- include('partials/footer') %>

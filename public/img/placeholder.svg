@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="صورة مؤقتة">
+  <rect width="600" height="600" fill="#f1efec"/>
+  <circle cx="300" cy="270" r="90" fill="#dcd7d1"/>
+  <path d="M300 200c40 0 70 30 70 70s-30 70-70 70-70-30-70-70 30-70 70-70z" fill="#c7c1ba"/>
+  <rect x="200" y="400" width="200" height="16" rx="8" fill="#dcd7d1"/>
+</svg>

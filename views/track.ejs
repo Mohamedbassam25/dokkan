@@ -1,0 +1,53 @@
+<%- include('partials/head', { title: title, q: '' }) %>
+
+<h1 class="page-title">تتبع طلب</h1>
+<p class="lead">اكتب رقم الأوردر ورقم الموبايل اللي طلبت بيه.</p>
+
+<form method="get" action="/track" class="form track-form">
+  <div class="field">
+    <label for="order_no">رقم الأوردر</label>
+    <input id="order_no" name="order_no" value="<%= orderNo %>" placeholder="DK-XXXXXX" autocomplete="off">
+  </div>
+  <div class="field">
+    <label for="phone">رقم الموبايل</label>
+    <input id="phone" name="phone" inputmode="numeric" value="<%= phone %>" placeholder="01xxxxxxxxx" autocomplete="tel">
+  </div>
+  <button class="btn">اعرض الأوردر</button>
+</form>
+
+<% if (searched && !order) { %>
+  <div class="empty">
+    <h2>مفيش أوردر بالبيانات دي</h2>
+    <p>اتأكد من رقم الأوردر ومن رقم الموبايل اللي طلبت بيه.</p>
+  </div>
+<% } %>
+
+<% if (order) { %>
+  <div class="order-card">
+    <div class="order-head">
+      <div>
+        <p class="order-no-label">رقم الأوردر</p>
+        <p class="order-no"><%= order.order_no %></p>
+      </div>
+      <span class="status"><%= statusLabel %></span>
+    </div>
+
+    <dl class="totals">
+      <div><dt>الاسم</dt><dd><%= order.customer_name %></dd></div>
+      <div><dt>العنوان</dt><dd><%= order.address %> — <%= order.city %></dd></div>
+      <div><dt>تاريخ الطلب</dt><dd><%= formatDate(order.created_at) %></dd></div>
+      <% if (order.discount > 0) { %>
+        <div class="disc"><dt>الخصم</dt><dd>− <%= money(order.discount) %> ج.م</dd></div>
+      <% } %>
+      <div class="grand"><dt>الإجمالي</dt><dd><%= money(order.total) %> ج.م</dd></div>
+    </dl>
+
+    <ul class="mini-lines">
+      <% items.forEach(it => { %>
+        <li><span><%= it.product_name %> × <%= it.qty %></span><span><%= money(it.price * it.qty) %> ج.م</span></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

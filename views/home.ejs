@@ -1,0 +1,40 @@
+<%- include('partials/head', { title: title, q: q }) %>
+
+<nav class="cats" aria-label="الأقسام">
+  <a href="/" class="<%= !activeCat ? 'on' : '' %>">الكل</a>
+  <% categories.forEach(c => { %>
+    <a href="/?cat=<%= c.slug %>" class="<%= activeCat === c.slug ? 'on' : '' %>"><%= c.name %></a>
+  <% }) %>
+</nav>
+
+<% if (q) { %>
+  <p class="search-note">
+    نتايج البحث عن «<strong><%= q %></strong>» — <%= products.length %> منتج
+    <a href="/">امسح البحث</a>
+  </p>
+<% } %>
+
+<% if (!products.length) { %>
+  <div class="empty">
+    <h2>مفيش منتجات بالاسم ده</h2>
+    <p>جرب كلمة تانية، أو اتفرج على كل المنتجات.</p>
+    <a class="btn" href="/">كل المنتجات</a>
+  </div>
+<% } else { %>
+  <div class="grid">
+    <% products.forEach(p => { %>
+      <a class="card" href="/p/<%= p.slug %>">
+        <img src="/img/<%= p.image %>" alt="<%= p.name %>" width="600" height="600" loading="lazy">
+        <h3><%= p.name %></h3>
+        <span class="price"><%= money(p.price) %> ج.م</span>
+        <% if (p.stock === 0) { %>
+          <span class="tag out">خلص من المخزون</span>
+        <% } else if (p.stock <= 5) { %>
+          <span class="tag low">آخر <%= p.stock %> قطع</span>
+        <% } %>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

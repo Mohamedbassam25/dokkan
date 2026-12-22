@@ -1,0 +1,38 @@
+<%- include('partials/head', { title: title, q: '' }) %>
+
+<div class="success">
+  <div class="tick" aria-hidden="true">✓</div>
+  <h1>تم الطلب</h1>
+  <p>شكرًا يا <%= order.customer_name %>. أوردرك وصلنا وهنكلمك على <bdi dir="ltr"><%= order.phone %></bdi></p>
+
+  <div class="order-card">
+    <p class="order-no-label">رقم الأوردر</p>
+    <p class="order-no"><%= order.order_no %></p>
+    <p class="hint">احفظ الرقم ده — بتابع بيه أوردرك مع رقم الموبايل.</p>
+
+    <dl class="totals">
+      <div><dt>الحالة</dt><dd><%= statusLabel %></dd></div>
+      <div><dt>تاريخ الطلب</dt><dd><%= formatDate(order.created_at) %></dd></div>
+      <div><dt>الإجمالي قبل الخصم</dt><dd><%= money(order.subtotal) %> ج.م</dd></div>
+      <% if (order.discount > 0) { %>
+        <div class="disc"><dt>الخصم</dt><dd>− <%= money(order.discount) %> ج.م</dd></div>
+      <% } %>
+      <div class="grand"><dt>الإجمالي</dt><dd><%= money(order.total) %> ج.م</dd></div>
+    </dl>
+
+    <ul class="mini-lines">
+      <% items.forEach(it => { %>
+        <li><span><%= it.product_name %> × <%= it.qty %></span><span><%= money(it.price * it.qty) %> ج.م</span></li>
+      <% }) %>
+    </ul>
+
+    <p class="hint">الدفع عند الاستلام: <%= money(order.total) %> ج.م.</p>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="/track?order_no=<%= encodeURIComponent(order.order_no) %>&phone=<%= encodeURIComponent(order.phone) %>">تابع الأوردر</a>
+    <a class="btn ghost" href="/">كمّل تسوق</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

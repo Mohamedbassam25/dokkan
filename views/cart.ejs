@@ -1,0 +1,80 @@
+<%- include('partials/head', { title: title, q: '' }) %>
+
+<h1 class="page-title">السلة</h1>
+
+<% if (err) { %><p class="alert err"><%= err %></p><% } %>
+
+<% if (!items.length) { %>
+  <div class="empty">
+    <h2>السلة فاضية</h2>
+    <p>لسه مفيش حاجة في السلة.</p>
+    <a class="btn" href="/">اتفرج على المنتجات</a>
+  </div>
+<% } else { %>
+
+<div class="cart">
+  <div class="cart-lines">
+    <% items.forEach(it => { %>
+      <div class="line">
+        <img src="/img/<%= it.image %>" alt="<%= it.name %>" width="600" height="600">
+        <div class="line-main">
+          <a class="line-name" href="/p/<%= it.slug %>"><%= it.name %></a>
+          <span class="line-price"><%= money(it.price) %> ج.م × <%= it.qty %> = <strong><%= money(it.lineTotal) %> ج.م</strong></span>
+          <% if (it.qty > it.stock) { %>
+            <span class="tag low">المتاح <%= it.stock %> بس</span>
+          <% } %>
+        </div>
+        <div class="line-actions">
+          <form method="post" action="/cart/update" class="qty-form">
+            <input type="hidden" name="productId" value="<%= it.id %>">
+            <label class="sr-only" for="q<%= it.id %>">كمية <%= it.name %></label>
+            <input id="q<%= it.id %>" type="number" name="qty" value="<%= it.qty %>" min="0" max="<%= it.stock %>">
+            <button class="btn ghost small">تحديث</button>
+          </form>
+          <form method="post" action="/cart/remove">
+            <input type="hidden" name="productId" value="<%= it.id %>">
+            <button class="link-btn">حذف</button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+  <aside class="summary">
+    <h2>الملخص</h2>
+
+    <form method="post" action="/cart/coupon" class="coupon-form">
+      <label for="code">كوبون خصم</label>
+      <div class="coupon-row">
+        <input id="code" name="code" placeholder="مثال: WELCOME10"
+               value="<%= coupon ? coupon.code : '' %>" autocomplete="off">
+        <button class="btn ghost">تطبيق</button>
+      </div>
+    </form>
+
+    <% if (couponError) { %><p class="alert err small"><%= couponError %></p><% } %>
+    <% if (coupon) { %>
+      <div class="alert ok small">
+        الكوبون <%= coupon.code %> شغال
+        <form method="post" action="/cart/coupon/remove" class="inline">
+          <button class="link-btn ok">شيله</button>
+        </form>
+      </div>
+    <% } %>
+
+    <dl class="totals">
+      <div><dt>الإجمالي قبل الخصم</dt><dd><%= money(subtotal) %> ج.م</dd></div>
+      <% if (discount > 0) { %>
+        <div class="disc"><dt>الخصم</dt><dd>− <%= money(discount) %> ج.م</dd></div>
+      <% } %>
+      <div class="grand"><dt>الإجمالي النهائي</dt><dd><%= money(total) %> ج.م</dd></div>
+    </dl>
+
+    <a class="btn wide" href="/checkout">كمّل الأوردر</a>
+    <p class="hint">الدفع عند الاستلام.</p>
+  </aside>
+</div>
+
+<% } %>
+
+<%- include('partials/footer') %>

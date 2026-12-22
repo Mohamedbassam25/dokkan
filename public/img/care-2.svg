@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="صابون زيت زيتون">
+  <rect width="600" height="600" fill="#f4f3ea"/>
+  <rect x="170" y="230" width="260" height="170" rx="26" fill="#dfe3b8"/>
+  <rect x="170" y="230" width="260" height="40" rx="20" fill="#cdd39f"/>
+  <text x="300" y="325" text-anchor="middle" font-family="Cairo, sans-serif" font-size="30" fill="#5b6132">زيت زيتون</text>
+  <text x="300" y="365" text-anchor="middle" font-family="Cairo, sans-serif" font-size="18" fill="#6d7440">120 جم</text>
+  <ellipse cx="300" cy="205" rx="60" ry="22" fill="#b9c184" opacity="0.5"/>
+</svg>

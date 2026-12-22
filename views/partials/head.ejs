@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="دكان — متجر صغير للبن ومنتجات العناية، دفع عند الاستلام.">
+  <title><%= title %> | دكان</title>
+  <link rel="preload" href="/fonts/Cairo.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطى للمحتوى</a>
+<header class="top">
+  <a class="brand" href="/">دكان</a>
+  <form class="search" action="/" method="get" role="search">
+    <label class="sr-only" for="q">ابحث عن منتج</label>
+    <input id="q" type="search" name="q" placeholder="دور على منتج" value="<%= typeof q !== 'undefined' ? q : '' %>">
+  </form>
+  <a class="cart-link" href="/cart">
+    السلة <span class="badge"><%= cartCount %></span>
+  </a>
+</header>
+<main class="wrap" id="main">

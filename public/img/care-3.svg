@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="علبة زبدة شيا">
+  <rect width="600" height="600" fill="#fbf4ea"/>
+  <rect x="195" y="210" width="210" height="230" rx="18" fill="#e6cfa9"/>
+  <rect x="185" y="185" width="230" height="50" rx="14" fill="#c8a878"/>
+  <rect x="225" y="270" width="150" height="110" rx="10" fill="#fdf8ef"/>
+  <text x="300" y="315" text-anchor="middle" font-family="Cairo, sans-serif" font-size="26" fill="#8a6b3c">شيا</text>
+  <text x="300" y="355" text-anchor="middle" font-family="Cairo, sans-serif" font-size="18" fill="#a3854f">100 جم</text>
+</svg>

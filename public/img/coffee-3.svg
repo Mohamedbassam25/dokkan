@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="كيس بن إثيوبي">
+  <rect width="600" height="600" fill="#f6f2ea"/>
+  <rect x="150" y="120" width="300" height="380" rx="18" fill="#c98a4b"/>
+  <rect x="150" y="120" width="300" height="60" rx="18" fill="#a9703a"/>
+  <rect x="185" y="215" width="230" height="190" rx="12" fill="#fdf7ee"/>
+  <text x="300" y="275" text-anchor="middle" font-family="Cairo, sans-serif" font-size="34" fill="#7d4f22">إثيوبي</text>
+  <text x="300" y="320" text-anchor="middle" font-family="Cairo, sans-serif" font-size="22" fill="#a9703a">تحميص فاتح</text>
+  <text x="300" y="365" text-anchor="middle" font-family="Cairo, sans-serif" font-size="20" fill="#a9703a">250 جم</text>
+  <ellipse cx="300" cy="450" rx="46" ry="30" fill="#8d5c2c" transform="rotate(-8 300 450)"/>
+  <path d="M282 448c8-10 26-14 36-4" stroke="#b07d45" stroke-width="4" fill="none"/>
+</svg>
